@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Kontrola czystości</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6efec,#0d1f22);--card:light-dark(#fff,#17302f);--ink:light-dark(#12302f,#eef6f3);--soft:light-dark(#526966,#a5bdb8);--line:light-dark(#dbe5e2,#2a4644);--sea:light-dark(#0b5f63,#0a4a4e);--act:light-dark(#0b5f63,#ffd34d);--acti:light-dark(#fff,#12302f);--sun:#ffd34d;--k:light-dark(#12302f,#a9cbc6);--red:light-dark(#bd3222,#ff9c8c);--redbg:light-dark(#fde9e4,#4a2520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 Onest,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;text-align:left;padding:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 5px #12302f}
+h1{margin:0;font-size:32px;line-height:1.05;font-weight:700;letter-spacing:-.02em}h2{font-size:19px;margin:24px 0 10px}p{margin:0}
+.s{color:var(--soft);font-size:15px}.red{color:var(--red)}
+#app{max-width:480px;min-height:100%;margin:auto;display:flex;flex-direction:column}
+header{background:var(--sea);color:#fff;padding:14px 20px 24px;border-radius:0 0 28px 28px}
+header>h1:first-child{margin-top:26px}header .top{display:flex;justify-content:space-between;min-height:44px;align-items:center;margin-bottom:6px}
+header .top button{min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:16px}
+header p{margin-top:6px;opacity:.9}
+main{flex:1;padding:18px 16px 24px}
+.card{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border-radius:20px;padding:16px;margin-bottom:10px;min-height:76px}
+.card>div{flex:1}.card b{font-size:19px;display:block}
+.pill{font-size:14px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--bg);white-space:nowrap}
+.pill.ok{background:var(--sea);color:#fff}.pill.check,.pill.work{background:var(--sun);color:#12302f}.pill.fix{background:var(--redbg);color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.room{background:var(--card);border-radius:22px;padding:14px;display:flex;flex-direction:column;min-height:148px;position:relative}
+.room svg.pic{width:64px;height:64px;margin-bottom:auto}.room b{font-size:18px;margin-top:8px}
+.room.done{--k:#12302f;background:var(--sun);color:#12302f}.room.done .s{color:#4d4518}.room.bad{background:var(--redbg)}
+.tk{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:#12302f;color:var(--sun);display:grid;place-items:center}.tk svg{width:18px}
+.list{background:var(--card);border-radius:22px;overflow:hidden}
+.it{display:flex;border-bottom:1px solid var(--line)}.it:last-child{border:0}
+.ck{flex:1;display:flex;align-items:center;gap:14px;min-height:62px;padding:8px 0 8px 16px;font-weight:500}
+.dot{flex:none;width:32px;height:32px;border-radius:50%;border:2.5px solid var(--soft);display:grid;place-items:center}.dot svg{width:20px;opacity:0}
+.on .dot{background:var(--sun);border-color:var(--sun);color:#12302f}.on .dot svg{opacity:1}.on .ck{color:var(--soft)}
+.cam{flex:none;width:48px;position:relative;display:grid;place-items:center;color:var(--soft)}.cam svg{width:26px}.cam img{width:40px;height:40px;border-radius:10px;object-fit:cover}.cam i{position:absolute;right:0;top:8px;min-width:20px;padding:0 5px;border-radius:99px;background:var(--sea);color:#fff;font:600 13px/20px Onest,sans-serif;text-align:center}.more{width:46px;margin-right:4px}.cam.p{color:var(--red)}
+.opt{background:var(--bg)!important;color:var(--ink)!important;min-height:112px!important;margin:0!important;font-size:16px!important;align-content:center;gap:8px}.opt svg{width:34px}label.go:focus-within{outline:3px solid var(--sun)}
+.opts{margin-top:14px;display:grid;gap:8px}.opts button{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 16px;border-radius:16px;background:var(--bg);font-weight:600}.opts [aria-checked=true]{background:var(--redbg);color:var(--red)}.opts [aria-checked=true] .dot{background:var(--red);border-color:var(--red);color:var(--card)}.opts [aria-checked=true] .dot svg{opacity:1}
+.foot{position:sticky;bottom:0;padding:10px 16px 18px;background:linear-gradient(transparent,var(--bg) 26%)}
+.go{width:100%;min-height:58px;border-radius:18px;background:var(--act);color:var(--acti);font-weight:700;font-size:18px;text-align:center;padding:8px 14px}
+.go.q{background:var(--card);color:var(--ink)}.go.r{background:var(--redbg);color:var(--red)}.go:disabled{background:var(--line);color:var(--soft);cursor:default}
+.foot .two .go{font-size:17px;padding-inline:6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{background:var(--redbg);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.pr{background:var(--card);border-radius:20px;padding:16px;margin-bottom:10px}.pr .go{min-height:48px;font-size:16px;margin-top:12px;background:var(--bg);color:var(--ink)}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ph span{position:relative}.ph img{width:96px;height:96px;object-fit:cover;border-radius:14px;display:block}
+.ph button{position:absolute;right:0;top:0;width:44px;height:44px;text-align:center;color:#fff;font-size:24px;text-shadow:0 0 5px #000,0 0 3px #000}
+dialog{border:0;color:var(--ink);background:var(--card);width:100%;max-width:480px;margin:auto auto 0;border-radius:26px 26px 0 0;padding:22px 20px 24px;max-height:92%}
+dialog::backdrop{background:#06191bb0}dialog[open]{animation:up .2s ease-out}@keyframes up{from{transform:translateY(60px)}}
+dialog h2{font-size:23px;margin:0 0 6px}dialog .go{margin-top:12px}
+label.go{display:grid;place-items:center;cursor:pointer;position:relative}label.go input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+label.f{display:block;font-weight:600;margin-top:18px}textarea{display:block;width:100%;min-height:84px;margin-top:8px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:12px;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:46px;padding:0 16px;border-radius:99px;background:var(--bg);font-weight:600}.chips [aria-pressed=true]{background:var(--red);color:var(--card)}
+.edt{display:block;margin-top:4px;font-size:14px;font-weight:600;color:var(--red)}ul{margin:8px 0 0;padding-left:18px}li{margin:4px 0}.add{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:8px 16px;font-weight:600;color:var(--act)}.add svg{width:32px;padding:3px}.big{margin:0;background:var(--card);border-color:transparent}.ck:disabled{cursor:default}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border-radius:18px;padding:5px}.tabs button{min-height:50px;border-radius:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}.tabs span{font-size:14px;min-width:24px;padding:1px 7px;border-radius:99px;background:var(--bg);color:var(--ink);text-align:center}.tabs [aria-selected=true]{background:var(--act);color:var(--acti)}
+.inp{width:100%;height:56px;margin-top:8px;padding:0 14px;font:500 18px Onest,sans-serif;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}.show{min-height:44px;font-weight:600;color:var(--act);font-size:15px}
+.pr .go.in{background:var(--act);color:var(--acti);min-height:58px;font-size:18px}
+.acc{background:var(--card);border-radius:20px;margin-bottom:10px;overflow:hidden}.acc>button:first-child{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:8px 18px}.acc>button svg{width:42px;height:42px}.acc>button:first-child b{flex:1;font-size:18px}.acc .it{border-top:1px solid var(--line);border-bottom:0}.acc .add{border-top:1px solid var(--line)}.mt{flex:1;padding:14px 0 14px 18px;font-weight:500}.del{font-size:26px;width:56px;text-align:center}.list .back{min-height:44px;padding:0 16px;font-weight:600;color:var(--act)}
+.cant .dot{border-color:var(--red);color:var(--red);font-weight:700;font-size:20px;line-height:1}
+.zg{align-self:flex-start;margin-top:8px;padding:3px 10px;border-radius:99px;background:var(--redbg);color:var(--red);font-size:14px;font-weight:600}
+.na .ck{color:var(--soft)}.na .dot{border-color:var(--line);font-weight:700;font-size:20px;line-height:1}.opts #qn[aria-checked=true]{background:var(--line);color:var(--ink)}.opts #qn[aria-checked=true] .dot{background:var(--ink);border-color:var(--ink)}
+.new{display:inline-block;vertical-align:2px;margin-left:4px;padding:2px 9px;border-radius:99px;background:var(--red);color:var(--card);font-size:14px}.tabs .hot{background:var(--red)!important;color:var(--card)}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pl button{min-height:72px;padding:10px 14px;border-radius:18px;background:var(--bg);font-weight:700;font-size:18px;text-align:center}.pl .full{grid-column:1/-1}.pl .oth{min-height:54px;background:none;border:2px solid var(--line);font-weight:600;font-size:16px}.big1{height:64px;font-size:28px;font-weight:700;text-align:center}
+.need{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:99px;background:var(--sun);color:#12302f;font-size:14px;font-weight:600}
+.nl{margin-bottom:10px}.nl .mt{white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{resize:none;overflow-y:hidden}
+.nr{margin-top:14px;background:none;border:2px dashed var(--soft);color:var(--act)}.nr svg{width:28px}.nr b{font-size:17px}.rm{color:var(--red);padding-left:18px}
+.ph .zi{position:static;width:auto;height:auto;display:block;cursor:zoom-in}#zm{margin:auto;max-width:min(96vw,900px);background:none;padding:0;border-radius:0}#zm img{display:block;max-width:100%;max-height:78vh;margin:auto;border-radius:16px}
+.demo{padding:4px 20px 22px;text-align:center;font-size:14px;color:var(--soft)}.demo button{min-height:44px;font-weight:600;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+<dialog id="zm" data-a="unzoom" aria-label="Zdjęcie"></dialog>
+<script>
+{
+// "krótkie hasło|pełna treść z checklisty|warunek"
+const R=[
+["Pokoje",["Łóżka pościelone|Łóżka starannie i estetycznie pościelone; pościel świeża, czysta i bez plam.","Duży i mały ręcznik na łóżku|Na każdym pościelonym łóżku przygotowany jeden duży i jeden mały ręcznik; ręczniki ułożone estetycznie.","Odkurzone pod meblami|Dokładnie odkurzone pod łóżkami oraz pod dostępnymi meblami.","Kurz wytarty|Wytarty kurz z mebli, półek, szafek, lamp i innych powierzchni.","Lustra, szkło, parapety|Czyste lustra, parapety i widoczne powierzchnie szklane.","Podłogi i listwy|Umyte podłogi; czyste listwy przypodłogowe na całej długości.","Nic nie zostało po gościach|Brak rzeczy pozostawionych przez poprzednich gości."]],
+["Kuchnia",["Fronty szafek|Dokładnie umyte wszystkie fronty szafek kuchennych, bez smug i tłustych śladów.","Blaty, płyta, zlew|Umyte i odtłuszczone blaty; czysta płyta grzewcza, zlew i bateria.","Naczynia czyste|Naczynia, sztućce, garnki i szklanki sprawdzone pod kątem czystości.","Naczynia ułożone|Naczynia estetycznie i uporządkowanie ułożone w szafkach; szafki i szuflady sprawdzone.","Pod cokołami szafek|Sprawdzona czystość pod cokołami szafek; wymiecione okruchy i zabrudzenia.","Lodówka czysta i pusta|Lodówka czysta wewnątrz i na zewnątrz; usunięte wszystkie produkty i rzeczy po gościach.","Piekarnik i mikrofalówka|Czysty piekarnik i mikrofalówka (jeżeli występują).","Płyn do naczyń i mydło|Uzupełniony płyn do mycia naczyń oraz mydło i płyn do rąk zgodnie z wyposażeniem apartamentu.","3 tabletki i 3 worki|Przygotowane 3 tabletki do zmywarki oraz 3 czyste worki na śmieci.","Podłoga|Umyta podłoga, również przy cokołach i w trudno dostępnych miejscach."]],
+["Łazienka",["Toaleta|Toaleta dokładnie umyta i zdezynfekowana, także muszla wewnątrz, deska i obudowa.","Prysznic|Prysznic lub kabina dokładnie umyte; czyste szyby, ścianki, bateria i armatura.","Odpływy bez włosów|Odpływy sprawdzone i oczyszczone; brak włosów i osadów.","Umywalka, lustro, podłoga|Umywalka, blat, lustro, płytki i podłoga czyste.","Mydło uzupełnione|Uzupełnione mydło do rąk i płyn do rąk zgodnie z wyposażeniem.","Ręczniki|Ręczniki czyste, kompletne i estetycznie przygotowane."]],
+["Pakiet powitalny",["Kawa i herbata|Sprawdzona właściwa liczba kaw i herbat.","Cukier|Uzupełniony cukier.","Żele i mydełka|Przygotowane żele pod prysznic i mydełka.","Ilość zgodna z liczbą gości|Ilość produktów zgodna z liczbą gości i standardem danego apartamentu.","Pakiet ułożony estetycznie|Pakiet powitalny ułożony estetycznie, w wyznaczonym miejscu."]],
+["Wyposażenie",["Drzwi i klamki|Drzwi i klamki czyste; brak odcisków palców, śladów dłoni i smug.","Szyby od środka|Szyby od wewnątrz przetarte; usunięte widoczne odciski dłoni i palców.","Piloty na miejscu|Wszystkie piloty kompletne i odłożone na swoje miejsce (TV, klimatyzacja itp.).","Pilot do garażu|Pilot do garażu znajduje się w apartamencie, w wyznaczonym miejscu.|garaz","Karnety do SPA|Karnety do wejścia do SPA znajdują się w odpowiednim miejscu; sprawdzona ich obecność.|spa","Karty i identyfikatory|Wszystkie karty, identyfikatory i pozostałe akcesoria dostępowe są na miejscu.","Reszta wyposażenia|Elementy wyposażenia znajdują się na swoich miejscach."]],
+["Na koniec",["Wszystkie podłogi|Wszystkie podłogi dokładnie odkurzone i umyte; listwy przypodłogowe czyste.","Kąty i narożniki|Brak kurzu, włosów, okruchów i zabrudzeń w narożnikach oraz trudno dostępnych miejscach.","Kosze puste, nowe worki|Kosze opróżnione i wyposażone w czyste worki.","Nic nie zostało po gościach|Brak jakichkolwiek rzeczy pozostawionych przez poprzednich gości.","Gotowe na gości|Okna i drzwi sprawdzone; apartament świeży, estetyczny i gotowy na przyjęcie gości."]]];
+const svg=(c,x)=>`<svg class="${c}" viewBox="0 0 64 64" aria-hidden="true">${x}</svg>`,q=(x,y,w,h,r,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const PIC=[
+q(5,12,54,30,7,"#0b5f63")+q(11,24,19,13,5,"#fff")+q(34,24,19,13,5,"#fff")+q(3,34,58,18,6,"#ef7d5f")+q(3,34,58,7,3,"#f7a58c")+q(7,52,5,7,2,"var(--k)")+q(52,52,5,7,2,"var(--k)"),
+q(12,26,40,28,8,"#0b5f63")+q(12,26,14,28,8,"#1b8186")+q(4,31,10,7,3,"var(--k)")+q(50,31,10,7,3,"var(--k)")+q(8,19,48,8,4,"#ef7d5f")+q(28,11,8,9,4,"var(--k)"),
+q(12,6,6,50,3,"var(--k)")+q(12,6,32,6,3,"var(--k)")+'<path d="M30 22a13 11 0 0 1 26 0z" fill="#ef7d5f"/>'+[[33,28],[42,28],[51,28],[37,39],[47,39],[33,49],[42,49],[51,49]].map(p=>q(p[0],p[1],4,8,2,"#2b9da3")).join(""),
+'<path d="M44 28h5a8 8 0 0 1 0 17h-6" fill="none" stroke="#0b5f63" stroke-width="5"/>'+'<path d="M10 23h36v18a13 13 0 0 1-13 13H23a13 13 0 0 1-13-13z" fill="#0b5f63"/><path d="M10 23h12v29a13 13 0 0 1-12-11z" fill="#1b8186"/>'+q(28,23,3,14,1,"#fff")+q(23,34,13,11,2,"#ef7d5f")+q(6,55,46,5,2,"var(--k)"),
+'<circle cx="21" cy="24" r="12" fill="none" stroke="#ef7d5f" stroke-width="8"/><path d="M29 33l24 23M42 45l7-7M49 52l6-6" stroke="#ef7d5f" stroke-width="7" stroke-linecap="round"/>'+q(38,6,20,26,5,"#0b5f63")+q(43,12,10,4,2,"#fff"),
+q(12,8,40,50,4,"#0b5f63")+q(17,13,30,45,2,"#ef7d5f")+q(17,13,10,45,2,"#f7a58c")+'<circle cx="41" cy="37" r="3" fill="var(--k)"/>'+q(6,56,52,4,2,"var(--k)")];
+const PICX=q(8,28,42,24,7,"#ffd34d")+q(8,28,42,9,4,"#f7a58c")+[[18,45],[29,43],[40,46]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#ef7d5f"/>`).join("")+[[22,17,6],[38,12,8],[51,21,4]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="#2b9da3"/>`).join("")+q(6,55,46,4,2,"var(--k)");
+const line=(d,w=2.4)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const TICK=line('<path d="M5 12.5l4.5 4.5L19 7.5"/>',3.4),CAM=line('<path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.4"/>',2),BACK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const mine=()=>D.cards.filter(c=>c.team===acct&&c.b),same=(a,b)=>a.toLowerCase()===b.toLowerCase();
+const places=()=>mine().reduce((l,c)=>l.some(x=>same(x,c.b))?l:[...l,c.b],[...BUILD]);
+const nums=b=>[...new Set(mine().filter(c=>same(c.b,b)&&c.nr).map(c=>c.nr))].slice(0,8);
+let pb="";
+function place(){dlg(`<h2>Gdzie sprzątasz?</h2><div class="pl">${places().map((n,i)=>`<button data-a="pb" data-i="${i}">${esc(n)}</button>`).join("")}<button class="oth ${places().length%2?"":"full"}" data-a="pbo">Inny adres</button></div><button class="go q" data-a="close">Anuluj</button>`)}
+function number(){const l=nums(pb);dlg(`<h2>${esc(pb)}</h2><label class="f" style="margin-top:10px" for="nm">Numer mieszkania</label><input class="inp big1" id="nm" inputmode="numeric" maxlength="8" autocomplete="off" enterkeyhint="go">${l.length?`<p class="s" style="margin-top:16px">Ostatnio</p><div class="chips" style="margin-top:8px">${l.map(n=>`<button data-a="mk" data-i="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:""}<button class="go" data-a="mk">Zacznij</button><button class="go q" data-a="new">Zmień budynek</button>`);$("nm").focus()}
+const KIND={u:"Usterka/brak",d:"Nie da się domyć"};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),$=i=>document.getElementById(i),KEY="checklista-demo-3";
+const hm=d=>d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}),now=()=>hm(new Date());
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+const dayName=s=>s===day()?"Dziś":s===day(-1)?"Wczoraj":s.split("-").reverse().join(".");
+const base=R.map((r,i)=>r[1].map((x,j)=>{const[t,l]=x.split("|");return{k:i+"-"+j,i,t,l}}));
+// kolejność kafelków: dodane przez recepcję trafiają przed "Na koniec"
+const ord=()=>[...R.keys()].filter(i=>i!==5).concat(5);
+const items=(c,i)=>[...(base[i]||[]).filter(x=>!c.hid?.includes(x.k)),...c.x.filter(x=>x.i===i)],all=c=>ord().flatMap(i=>items(c,i));
+const vis=c=>ord().filter(i=>items(c,i).length);
+const rep=v=>!!(v&&(v.kind||(v.p||"").trim()));
+const has=v=>!!(v&&(v.kind||(v.p||"").trim()||v.ph?.length||v.gone));
+// usterka/brak wymaga opisu; przy "nie da się domyć" opis i zdjęcie są dobrowolne
+const bare=v=>v?.kind==="u"&&!(v.p||"").trim();
+const okd=v=>!!(v&&(v.d||v.na||v.kind))&&!bare(v),total=c=>all(c).filter(x=>!c.it[x.k]?.na).length;
+const nextRoom=(c,i)=>{const o=ord(),p=o.indexOf(i);for(let j=1;j<o.length;j++){const n=o[(p+j)%o.length];if(left(c,n))return n}return -1};
+const ticked=c=>all(c).filter(x=>c.it[x.k]?.d).length,left=(c,i)=>items(c,i).filter(x=>!okd(c.it[x.k])).length;
+// uwagi to lista; c.note trzyma tekst, którego jeszcze nie dodano
+const notes=c=>c.notes??=(c.note||"").trim()?[c.note.trim()]:[];
+const flush=c=>{const t=(c.note||"").trim();if(t){notes(c).push(t);c.note="";mark("Dodano uwagę: "+t)}};
+const miss=c=>R.reduce((n,_,i)=>n+left(c,i),0);
+const sig=c=>all(c).filter(x=>rep(c.it[x.k])).length+c.add.length,isNew=c=>acct==="r"&&fresh(c)&&sig(c)>(c.seen||0);
+const at=(n,h)=>new Date(day(n)+"T"+h+":00").getTime();
+function seed(){
+  const mk=(id,n,team,date,start)=>({id,n,team,date,start,end:"",note:"",x:[],it:{},add:[],log:[]});
+  const fill=(c,from,step,skip=[],max=99)=>all(c).filter(x=>!skip.includes(x.k)).slice(0,max).forEach((x,j)=>c.it[x.k]={d:1,ts:from+j*step*6e4});
+  const t0=Date.now()-35*6e4,a=mk("s1","Olimpijska 2","1",day(),hm(new Date(t0)));fill(a,t0+2*6e4,2.5,[],12);
+  const b=mk("s2","Olimpijska 7","1",day(-1),"12:50");fill(b,at(-1,"12:52"),.1);b.end="12:58";b.add=[{date:day(-1),t:"14:04",s:"Zapomniałam dopisać: przy łóżku nie działa lampka."}];
+  const c=mk("s3","Warmiński Port 11","2",day(-1),"17:05");fill(c,at(-1,"17:06"),.1,["2-1","0-5"]);c.it["2-1"]={kind:"u",p:"Cieknie bateria pod prysznicem"};c.it["0-5"]={kind:"d",p:"Plama na panelach przy łóżku"};c.end="17:12";
+  const d=mk("s4","Nad Zatoką 3","1",day(-1),"12:10");fill(d,at(-1,"12:15"),2,[],22);
+  const e=mk("s5","Olimpijska 4","1",day(-8),"13:10");fill(e,at(-8,"13:12"),.1);e.end="13:20";
+  const f=mk("s6","Olimpijska 2","1",day(-20),"14:30");fill(f,at(-20,"14:32"),.1,["4-0"]);f.it["4-0"]={kind:"u",p:"Obluzowana klamka w łazience",gone:1};f.end="14:41";
+  return{v:8,cards:[a,d,b,c,e,f],tpl:[]}}
+// budynki na start; docelowo lista z bazy, którą zmienia recepcja
+const BUILD=["Olimpijska","Warmiński Port","Nad Zatoką"];
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch{}
+D=D||seed();
+if(D.v!==8)D={hid:D.hid,rooms:D.rooms,v:8,cards:[...D.cards.filter(c=>c.id[0]!=="s"&&BUILD.includes(c.b)),...seed().cards],tpl:D.tpl};
+D.cards.forEach(c=>{c.add??=(c.log||[]).map(l=>({date:l.date,t:l.t,s:"Zmiana: "+l.s}));if(c.log&&!("v3" in c)&&c.log.some(l=>/^(Za|Od)znaczono/.test(l.s)&&!l.r))c.log=[];c.log??=[];c.team??="1"});
+const ACC={1:"Czysty DoM",2:"Ale Klar",r:"Recepcja"};const USERS={czystydom:["1","1234"],aleklar:["2","1234"],recepcja:["r","1234"]}; // tylko demo: w prawdziwej aplikacji sprawdza to serwer
+let acct=null,flt="1";
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(KEY+k);v===null?localStorage.removeItem(KEY+k):localStorage.setItem(KEY+k,v)}catch{return null}};
+{const k=ls("-login");if(ACC[k])acct=k}
+D.hid??={1:[],2:[]};
+D.rooms??=[];
+const syncR=()=>{R.length=6;D.rooms.forEach(x=>R.push([x.n,[]]))};syncR();
+const SHOW=3,PHOTO=14,KEEP=90; // dni: na liście, zdjęcia, karty w bazie
+D.cards=D.cards.filter(c=>c.date>day(-KEEP));
+D.cards.filter(c=>c.date<=day(-PHOTO)).forEach(c=>[...Object.values(c.it),...c.add].forEach(v=>{if(v.ph?.length){v.ph=[];v.gone=1}}));
+D.cards.forEach(c=>{if(!c.notes&&notes(c))c.note=""});
+const fresh=c=>!c.end||c.date>day(-SHOW);
+let old=false,mng=false,mr=null,md=null;
+const setAcc=a=>{old=false;mng=false;ls("-login",a);acct=a;open=room=null;edit=false;flt="1";draw(1)};
+let open=null,room=null,sheet=null,mode="",draft={},full=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));full=false}catch{full=true}};
+const card=()=>D.cards.find(c=>c.id===open),find=k=>all(card()).find(x=>x.k===k),it=k=>card().it[k]??={};
+let edit=false,before="";
+const lock=()=>acct==="r"?!edit:!!card().end;
+function mark(t,k){if(acct!=="r")return;const h=now();card().log.push({date:day(),t:h,s:t,r:1});if(k)it(k).e=h}
+const state=c=>c.end?["ok","Zakończona"]:c.date<day()?["fix","Niezakończona"]:["work","W trakcie"];
+const span=c=>c.end?`Zakończona ${c.endD&&c.endD!==c.date?dayName(c.endD).toLowerCase()+" ":""}o ${c.end}`:"";
+const nm=x=>`${x.t} (${R[x.i][0]})`;
+const last=c=>{const l=c.add.at(-1);return l?(l.date===c.date?l.t:dayName(l.date).toLowerCase()+" "+l.t):""};
+const head=(h,p,back,out)=>`<header>${back||out?`<div class="top">${back?`<button data-a="back">${BACK}${back}</button>`:`<span>${ACC[acct]}</span><button data-a="out">Wyloguj</button>`}</div>`:""}<h1>${h}</h1>${p?`<p>${p}</p>`:""}</header>`;
+const foot=x=>`<div class="foot">${x}</div>`;
+const pics=(v,del)=>v?.gone&&!v.ph?.length?'<p class="s" style="margin-top:8px">Zdjęcie usunięte po 2 tygodniach.</p>':v?.ph?.length?`<div class="ph">${v.ph.map((s,i)=>`<span><button type="button" class="zi" data-a="zoom" aria-label="Powiększ zdjęcie"><img src="${esc(s)}" alt="Dodane zdjęcie"></button>${del?`<button data-a="delph" data-i="${i}" aria-label="Usuń zdjęcie">×</button>`:""}</span>`).join("")}</div>`:"";
+const DOTS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>',GAL=line('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M4 16.5l5-5 4 4 2.5-2.5 4.5 4"/><path d="M15.5 9h.1"/>',2);
+const plus=line('<path d="M12 5v14M5 12h14"/>',2.6);
+const DEMO='<div class="demo">Demo z przykładowymi danymi. Zmiany zostają na tym urządzeniu.<br><button data-a="reset">Zacznij demo od nowa</button></div>';
+const login=()=>head("Kontrola czystości","Zaloguj się, żeby zacząć")+`<main><form id="lf" class="pr" autocomplete="off"><label class="f" style="margin:0" for="usr">Login</label><input class="inp" id="usr" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"><label class="f" for="pwd">Hasło</label><input class="inp" id="pwd" type="password" autocapitalize="none" autocomplete="off" aria-describedby="perr"><button type="button" class="show" data-a="show">Pokaż hasło</button><p id="perr" class="red" role="alert"></p><button class="go in" id="lg">Zaloguj</button><p class="s" style="margin-top:12px">To urządzenie zapamięta logowanie.</p></form></main>${DEMO}`;
+const tabs=n=>`<div class="tabs" role="tablist">${["1","2"].map(t=>`<button id="f${t}" role="tab" data-a="flt" data-i="${t}" aria-selected="${flt===t}">${ACC[t]}${n&&n(t)?`<span class="hot" aria-label="nowe: ${n(t)}">${n(t)}</span>`:""}</button>`).join("")}</div>`;
+const tplOf=(t,i)=>[...(base[i]||[]).filter(x=>!D.hid[t].includes(x.k)),...D.tpl.filter(x=>x.i===i&&(x.team||"1")===t)];
+const only=(a,c="q")=>["1","2"].map(t=>`<button class="go ${c}" ${c==="q"?'style="background:var(--bg)"':""} data-a="${a}" data-i="${t}">Tylko ${ACC[t]}</button>`).join("");
+function manage(){
+  const gone=base.flat().filter(x=>D.hid[flt].includes(x.k));
+  return head("Checklista","Zmiany dotyczą nowych kart","Karty")+`<main>${tabs()}<div style="height:12px"></div>${ord().filter(i=>i<6||D.rooms[i-6].teams.includes(flt)).map(i=>{const x=R[i],l=tplOf(flt,i),o=mr===i;return `<div class="acc"><button id="g${i}" data-a="acc" data-i="${i}" aria-expanded="${o}">${svg("",PIC[i]||PICX)}<b>${x[0]}</b><span class="s">${l.length}</span></button>${o?`${l.map(y=>`<div class="it"><span class="mt">${esc(y.t)}</span><button class="cam del" data-a="mdel" data-k="${y.k}" aria-label="Usuń: ${esc(y.t)}">×</button></div>`).join("")}<button class="add" id="madd" data-a="madd">${plus}Dodaj pozycję</button>${l.length?"":'<p class="need" style="margin:0 18px 14px">Dodaj choć jedną pozycję, żeby kafelek pojawił się na kartach</p>'}${i>5?'<button class="add rm" data-a="rdel">Usuń to pomieszczenie</button>':""}`:""}</div>`}).join("")}<button class="card nr" id="radd" data-a="radd">${plus}<b>Dodaj pomieszczenie</b></button>${gone.length?`<h2>Usunięte z listy</h2><div class="list">${gone.map(y=>`<div class="it"><span class="mt">${y.t}<br><span class="s">${R[y.i][0]}</span></span><button class="back" data-a="mres" data-k="${y.k}">Przywróć</button></div>`).join("")}</div>`:""}</main>`}
+function home(){
+  const rec=acct==="r",L=D.cards.filter(c=>c.team===(rec?flt:acct)&&fresh(c)!==old),ds=[...new Set(L.map(c=>c.date))].sort().reverse();
+  return head(old?"Starsze karty":"Kontrola czystości",old?"Z ostatnich 3 miesięcy":"",old?"Karty":0,1)+`<main>${rec?`${tabs(t=>old?0:D.cards.filter(c=>c.team===t&&isNew(c)).length)}`:""}${ds.map(d=>`<h2>${dayName(d)}</h2>${L.filter(c=>c.date===d).map(c=>{const n=all(c).filter(x=>rep(c.it[x.k])).length;return `<button class="card" data-a="open" data-id="${c.id}"><div><b>${esc(c.n)}${isNew(c)?' <span class="new">Nowe</span>':""}</b><span class="s">${c.end?span(c):`Zaznaczone ${ticked(c)} z ${total(c)}`}</span>${c.end&&miss(c)?`<span class="s red" style="display:block">Niezaznaczone: ${miss(c)}</span>`:""}${n?`<span class="s red" style="display:block">Zgłoszenia: ${n}</span>`:""}${c.add.length?`<span class="edt">Dopisek, ${last(c)}</span>`:""}${c.log.length?`<span class="edt">Zmieniono później, ${c.log.at(-1).t}</span>`:""}</div><span class="pill ${state(c)[0]}">${state(c)[1]}</span></button>`}).join("")}`).join("")||`<p class="s" style="padding:16px 4px">${old?"Nie ma starszych kart.":"Brak kart z ostatnich dni."}</p>`}</main>`+(old?"":rec?DEMO+foot('<div class="two"><button class="go q" id="old" data-a="old">Starsze karty</button><button class="go" id="mng" data-a="mng">Checklista</button></div>'):foot('<button class="go" id="new" data-a="new">Karta sprzątania</button>'))}
+function top(c){
+  const rec=acct==="r",lg=c.log.length?`<div class="note"><b class="red">${rec?"Zmiany recepcji":"Zmieniono później"}</b><ul>${c.log.map(l=>`<li><b>${l.date===c.date?"":dayName(l.date)+" "}${l.t}</b> ${esc(l.s)}</li>`).join("")}</ul></div>`:"";
+  if(!c.end&&!rec)return lg;
+  const reps=all(c).filter(x=>has(c.it[x.k])),mis=all(c).filter(x=>!okd(c.it[x.k]));
+  return `<div class="pr"><b>${c.end?"Karta zamknięta o "+c.end:state(c)[1]}</b>${c.end?"":`<p class="s">Zaznaczone ${ticked(c)} z ${total(c)}.</p>`}</div>${lg}
+  ${lock()&&notes(c).length+(c.note||"").trim().length?`<h2>Uwagi</h2>${[...notes(c),(c.note||"").trim()].filter(Boolean).map(n=>`<div class="pr">${esc(n)}</div>`).join("")}`:""}
+  ${c.add.length?`<h2>Dopisane później</h2>${c.add.map(l=>`<div class="note"><b class="red">${l.date===c.date?"":dayName(l.date)+" "}${l.t}</b>${l.s?`<p>${esc(l.s)}</p>`:""}${pics(l)}</div>`).join("")}`:""}
+  ${reps.length?`<h2>Zgłoszenia i zdjęcia</h2>${reps.map(x=>{const v=c.it[x.k];return `<div class="pr"><b class="${rep(v)?"red":""}">${KIND[v.kind]||(rep(v)?"Uwaga":"Zdjęcie")}</b>${v.p?`<p>${esc(v.p)}</p>`:""}<p class="s">${esc(nm(x))}</p>${pics(v)}</div>`}).join("")}`:""}
+  ${mis.length?`<h2>Niezaznaczone</h2><div class="pr">${mis.map(x=>`<p>${esc(nm(x))}</p>`).join("")}</div>`:""}<h2>Cała karta</h2>`}
+function sheetCard(){
+  const c=card(),L=lock(),n=ord().find(i=>left(c,i))??-1;
+  if(room===null)return head(esc(c.n),`${acct==="r"?ACC[c.team]+". ":""}${dayName(c.date)}${c.end?", "+span(c).replace(/^./,x=>x.toLowerCase()):""}`,"Karty")+`<main>${top(c)}<div class="grid">${vis(c).map(i=>{const x=R[i],l=left(c,i),z=items(c,i).filter(y=>rep(c.it[y.k])).length;return `<button class="room ${l?"":"done"}" id="r${i}" data-a="room" data-i="${i}">${svg("pic",PIC[i]||PICX)}${l?"":`<span class="tk">${TICK}</span>`}<b>${x[0]}</b><span class="s">${l?"Zostało: "+l:"Zrobione"}</span>${z?`<span class="zg">Zgłoszenia: ${z}</span>`:""}</button>`}).join("")}</div>
+  ${L?"":`<h2><label for="note">Uwagi</label></h2>${notes(c).length?`<div class="list nl">${notes(c).map((n,i)=>`<div class="it"><span class="mt">${esc(n)}</span><button class="cam del" data-a="deln" data-i="${i}" aria-label="Usuń uwagę">×</button></div>`).join("")}</div>`:""}<textarea id="note" class="big">${esc(c.note)}</textarea><button class="go q" id="addn" data-a="addn" style="margin-top:10px">Dodaj uwagę</button>`}</main>`+foot(acct==="r"?(edit?`<div class="${c.end?"":"two"}">${c.end?"":'<button class="go q" id="shut" data-a="shut">Zamknij kartę</button>'}<button class="go" id="edEnd" data-a="edEnd">Gotowe</button></div>`:'<button class="go" id="ed" data-a="ed">Edytuj kartę</button>'):L?'<button class="go" id="ad" data-a="ad">Dopisz coś</button>':n<0?'<button class="go" id="fin" data-a="fin">Zakończ sprzątanie</button>':`<button class="go" id="next" data-a="room" data-i="${n}">${ticked(c)?"Dalej":"Zacznij"}: ${R[n][0]}</button>`);
+  const l=left(c,room);
+  return head(R[room][0],esc(c.n),"Pomieszczenia")+`<main>${L?'<div class="pr"><b>Podgląd</b><p class="s">Tu nic nie zmienisz.</p></div>':acct==="r"?'<div class="note"><b class="red">Edytujesz kartę</b><p>Zmiany zapiszą się z godziną.</p></div>':""}<div class="list">${items(c,room).map(x=>{const v=c.it[x.k]||{},h=rep(v),im=v.ph?.[0];return `<div class="it ${v.d?"on":v.na?"na":v.kind?"cant":""}"><button class="ck" id="c${x.k}" data-a="tick" data-k="${x.k}" role="checkbox" aria-checked="${!!v.d}" ${L?"disabled":""}><span class="dot">${v.na?"–":!v.d&&v.kind?"!":TICK}</span><span>${esc(x.t)}${v.na?`<br><span class="s">Nie dotyczy</span>`:""}${v.e?`<br><span class="edt">Zmieniono o ${v.e}</span>`:""}${rep(v)?`<br><span class="red" style="font-size:15px">${esc([KIND[v.kind],v.p].filter(Boolean).join(": "))}</span>`:""}${bare(v)?`<br><span class="need">Dodaj opis</span>`:""}</span></button><button class="cam" id="m${x.k}" data-a="sheet" data-m="cam" data-k="${x.k}" aria-label="Zdjęcia: ${esc(x.t)}">${im?`<img src="${esc(im)}" alt="">${v.ph.length>1?`<i>${v.ph.length}</i>`:""}`:CAM}</button><button class="cam more ${h?"p":""}" id="o${x.k}" data-a="sheet" data-m="rep" data-k="${x.k}" aria-label="Usterka lub opis: ${esc(x.t)}">${DOTS}</button></div>`}).join("")}${L?"":`<button class="add" id="add" data-a="add">${plus}Dodaj pozycję</button>`}</div></main>`+foot(c.end||acct==="r"?'<button class="go q" id="bk" data-a="back">Wróć do karty</button>':l?'<button class="go" id="fwd" disabled>Wypełnij wszystkie punkty</button>':nextRoom(c,room)<0?'<button class="go" id="fwd" data-a="fin">Zakończ sprzątanie</button>':`<button class="go" id="fwd" data-a="fwd">Dalej: ${R[nextRoom(c,room)][0]}</button>`)}
+function draw(up){const f=document.activeElement?.id,y=scrollY;
+  $("app").innerHTML=(full?'<p class="note red">Pamięć demo jest pełna. Usuń kilka zdjęć.</p>':"")+(!acct?login():mng?manage():card()?sheetCard():home());
+  growAll();if(f&&$(f))$(f).focus({preventScroll:true});scrollTo(0,up?0:y)}
+// pole rośnie razem z tekstem, najwyżej do 40% ekranu, potem się przewija
+const grow=e=>{const m=innerHeight*.4;e.style.height="auto";const h=e.scrollHeight+e.offsetHeight-e.clientHeight;e.style.height=Math.min(h,m)+"px";e.style.overflowY=h>m?"auto":"hidden"};
+const growAll=()=>document.querySelectorAll("textarea").forEach(grow);
+const dlg=h=>{$("dlg").innerHTML=h;if(!$("dlg").open)$("dlg").showModal();growAll()};
+// iPhone sam pyta "aparat czy galeria", część Androidów otwiera tylko galerię, dlatego tam są dwa przyciski
+const SHOT=(/Android/i.test(navigator.userAgent)?`<div class="two" style="margin-top:14px"><label class="go opt">${CAM}Zrób zdjęcie<input type="file" id="shot" accept="image/*" capture="environment"></label><label class="go opt">${GAL}Dodaj z galerii<input type="file" id="gal" accept="image/*"></label></div>`:`<label class="go opt" style="margin-top:14px!important">${CAM}Dodaj zdjęcie<input type="file" id="gal" accept="image/*"></label>`)+'<p id="phl" class="red" role="status"></p>';
+const tgt=()=>mode==="add"?draft:it(sheet),redo=()=>mode==="add"?addDlg():itemDlg();
+function addDlg(){dlg(`<h2>Dopisz coś</h2><p class="s">Dopisek pojawi się na karcie z obecną godziną. Nie da się go potem zmienić ani usunąć.</p><textarea id="adt" aria-label="Treść dopisku" placeholder="Zapomniałam dopisać, że przy łóżku…">${esc(draft.s)}</textarea>${pics(draft,1)}${SHOT}<button class="go" data-a="adOk">Dopisz do karty</button><button class="go q" data-a="close">Anuluj</button>`)}
+function itemDlg(){const x=find(sheet),v=it(sheet),L=lock();
+  if(mode==="cam")return dlg(`<h2>Zdjęcia</h2><p class="s">${esc(x.t)}</p>${pics(v,!L)}${L?(v.ph?.length?"":'<p style="margin-top:14px">Brak zdjęć.</p>'):`${SHOT}`}<button class="go ${v.ph?.length||L?"":"q"}" data-a="close">${v.ph?.length||L?"Gotowe":"Anuluj"}</button>`);
+  dlg(`<h2>${esc(x.t)}</h2>${x.l?`<p class="s">${x.l}</p>`:""}${L?(rep(v)?`<p style="margin-top:14px"><b class="red">${KIND[v.kind]||"Uwaga"}</b><br>${esc(v.p)}</p>`:'<p style="margin-top:14px">Brak zgłoszeń.</p>'):`<div class="opts">${Object.entries(KIND).map(([k,t])=>`<button id="q${k}" data-a="kind" data-i="${k}" role="checkbox" aria-checked="${v.kind===k}"><span class="dot">${TICK}</span>${t}</button>`).join("")}<button id="qn" data-a="na" role="checkbox" aria-checked="${!!v.na}"><span class="dot">${TICK}</span>Nie dotyczy tego apartamentu</button></div><label class="f" for="ptxt">Opis${v.kind?' <span class="s" style="font-weight:400">'+(v.kind==="u"?"(wymagany)":"(nieobowiązkowy)")+'</span>':""}</label><textarea id="ptxt" placeholder="Na przykład: cieknie kran">${esc(v.p)}</textarea>`}<button class="go" data-a="close">${L?"Zamknij":"Zapisz"}</button>${x.own&&!L?'<button class="go r" data-a="delit">Usuń tę pozycję</button>':""}`)}
+const act={
+  out:()=>dlg('<h2>Wylogować?</h2><p>Następnym razem trzeba będzie zalogować się od nowa.</p><button class="go" data-a="outOk">Wyloguj</button><button class="go q" data-a="close">Anuluj</button>'),show:b=>{const p=$("pwd"),h=p.type==="password";p.type=h?"text":"password";b.textContent=h?"Ukryj hasło":"Pokaż hasło"},outOk:()=>{$("dlg").close();setAcc(null)},flt:b=>{flt=b.dataset.i;draw()},
+  open:b=>{open=b.dataset.id;if(acct==="r")card().seen=sig(card());room=null;edit=false;draw(1)},
+  back:()=>{if(mng){mng=false;return draw(1)}if(old&&!open){old=false;return draw(1)}if(room!==null)room=null;else{if(card()&&!lock())flush(card());if(acct==="r"&&card())card().seen=sig(card());open=null;edit=false}draw(1)},
+  new:()=>place(),pb:b=>{pb=places()[b.dataset.i];number()},
+  pbo:()=>{dlg('<h2>Inny adres</h2><label class="f" style="margin-top:10px" for="adr">Ulica lub budynek</label><input class="inp" id="adr" maxlength="40" autocomplete="off" enterkeyhint="next" placeholder="Bez numeru mieszkania"><button class="go" data-a="pbOk">Dalej</button><button class="go q" data-a="new">Wróć</button>');$("adr").focus()},
+  pbOk:()=>{const t=$("adr").value.trim().replace(/\s+/g," ");if(!t)return $("adr").focus();pb=places().find(x=>same(x,t))||t[0].toUpperCase()+t.slice(1);number()},
+  mk:b=>{const nr=(b.dataset.i||$("nm").value).toUpperCase().replace(/^(NR|M)\.?\s*(?=\d)/,"").replace(/\s/g,"");if(!nr)return $("nm").focus();
+    const was=mine().find(c=>!c.end&&same(c.b,pb)&&c.nr===nr);
+    if(was)open=was.id;else{const c={id:"c"+Date.now(),team:acct,n:pb+" "+nr,b:pb,nr,date:day(),start:now(),end:"",note:"",x:D.tpl.filter(x=>(x.team||"1")===acct).map(x=>({...x})),it:{},add:[],log:[],hid:[...D.hid[acct]]};D.cards.unshift(c);open=c.id}
+    room=null;$("dlg").close();draw(1)},
+  room:b=>{room=+b.dataset.i;draw(1)},
+  tick:b=>{const k=b.dataset.k,v=it(k);v.d=v.d?0:1;if(v.d){v.na=0;if(v.kind==="d")v.kind=""}if(acct!=="r"){if(v.d)v.ts=Date.now();else delete v.ts}else if(!v.d)delete v.ts;mark((v.d?"Zaznaczono: ":"Odznaczono: ")+nm(find(k)),k);draw()},
+  fwd:()=>{room=nextRoom(card(),room);draw(1)},
+  sheet:b=>{sheet=b.dataset.k;mode=b.dataset.m;before=it(sheet).p||"";itemDlg()},
+  kind:b=>{const v=it(sheet),k=b.dataset.i;v.kind=v.kind===k?"":k;if(v.kind)v.na=0;if(v.kind==="d"){v.d=0;delete v.ts}mark((v.kind?"Zgłoszono: ":"Cofnięto: ")+KIND[k]+", "+nm(find(sheet)),sheet);itemDlg();$("q"+k).focus()},
+  na:()=>{const v=it(sheet);v.na=v.na?0:1;if(v.na){v.d=0;v.kind="";delete v.ts}mark((v.na?"Nie dotyczy: ":"Cofnięto „nie dotyczy”: ")+nm(find(sheet)),sheet);itemDlg();$("qn").focus()},
+  zoom:b=>{const i=new Image();i.src=b.firstChild.src;i.alt="Powiększone zdjęcie";$("zm").innerHTML='<button class="go q" data-a="unzoom">Zamknij</button>';$("zm").prepend(i);$("zm").showModal()},unzoom:()=>$("zm").close(),
+  delph:b=>{tgt().ph.splice(+b.dataset.i,1);if(sheet)mark("Usunięto zdjęcie: "+nm(find(sheet)),sheet);redo()},
+  add:()=>{dlg(`<h2>Nowa pozycja</h2><textarea id="nt" aria-label="Nowa pozycja" style="min-height:60px;margin-top:14px"></textarea>${acct==="r"?'<button class="go" data-a="addAll">Dodaj na stałe</button><button class="go q" style="background:var(--bg)" data-a="addOne">Tylko na tej karcie</button>':'<button class="go" data-a="addOne">Dodaj</button>'}<button class="go q" data-a="close">Anuluj</button>`);$("nt").focus()},
+  addOne:()=>put(false),addAll:()=>put(true),
+  delit:()=>{const x=find(sheet),c=card();mark("Usunięto pozycję: "+nm(x));c.x=c.x.filter(y=>y.k!==x.k);delete c.it[x.k];if(acct==="r")D.tpl=D.tpl.filter(y=>y.k!==x.k||y.team!==c.team);sheet=null;$("dlg").close()},
+  close:()=>$("dlg").close(),
+  fin:()=>{const c=card(),m=all(c).filter(x=>!okd(c.it[x.k]));dlg(`<h2>Zakończyć sprzątanie?</h2><p>${m.length?`Niezaznaczone punkty: <b>${m.length}</b>. Zostaną pokazane na karcie.`:"Wszystko zaznaczone."}</p><p class="s" style="margin-top:8px">Po zakończeniu karty nie da się już zmienić. Można tylko coś dopisać.</p><button class="go" data-a="finOk">Zakończ</button><button class="go q" data-a="close">Wróć do karty</button>`)},
+  finOk:()=>{const c=card();flush(c);room=null;c.end=now();c.endD=day();$("dlg").close();draw(1)},
+  ed:()=>{edit=true;draw()},edEnd:()=>{flush(card());edit=false;draw(1)},
+  shut:()=>dlg('<h2>Zamknąć tę kartę?</h2><p>Ekipa nie będzie już mogła jej wypełniać.</p><button class="go" data-a="shutOk">Zamknij kartę</button><button class="go q" data-a="close">Anuluj</button>'),
+  shutOk:()=>{const c=card();flush(c);c.end=now();c.endD=day();mark("Zamknięto kartę");edit=false;$("dlg").close();draw(1)},
+  old:()=>{old=true;draw(1)},mng:()=>{mng=true;mr=null;draw(1)},acc:b=>{const i=+b.dataset.i;mr=mr===i?null:i;draw()},
+  madd:()=>{dlg(`<h2>Nowa pozycja</h2><textarea id="nt" aria-label="Nowa pozycja" style="min-height:60px;margin-top:14px"></textarea><button class="go" data-a="maddOk" data-i="12">Dodaj dla obu ekip</button>${only("maddOk")}<button class="go q" data-a="close">Anuluj</button>`);$("nt").focus()},
+  maddOk:b=>{const t=$("nt").value.trim();if(!t)return $("nt").focus();const k=mr+"-x"+Date.now();for(const m of b.dataset.i){D.tpl.push({k,i:mr,t,own:1,team:m});const z=D.rooms[mr-6];if(z&&!z.teams.includes(m))z.teams+=m}if(b.dataset.i!=="12")flt=b.dataset.i;$("dlg").close()},
+  radd:()=>{dlg(`<h2>Nowe pomieszczenie</h2><input class="inp" id="rn" aria-label="Nazwa pomieszczenia" maxlength="20" autocomplete="off" style="margin-top:14px"><button class="go" data-a="raddOk" data-i="12">Dodaj dla obu ekip</button>${only("raddOk")}<button class="go q" data-a="close">Anuluj</button>`);$("rn").focus()},
+  raddOk:b=>{const t=$("rn").value.replace(/[<>&"]/g,"").trim().replace(/\s+/g," ");if(!t)return $("rn").focus();D.rooms.push({n:t[0].toUpperCase()+t.slice(1),teams:b.dataset.i});syncR();mr=R.length-1;if(b.dataset.i!=="12")flt=b.dataset.i;$("dlg").close()},
+  rdel:()=>{const o=flt==="1"?"2":"1",both=D.rooms[mr-6].teams.includes(o);dlg(`<h2>Usunąć „${R[mr][0]}”?</h2><p class="s">Zniknie z nowych kart razem ze swoimi pozycjami. Wypełnione karty się nie zmienią.</p>${both?'<button class="go r" data-a="rdelOk" data-i="12">Usuń u obu ekip</button>':""}${both?only("rdelOk","r"):`<button class="go r" data-a="rdelOk" data-i="${flt}">Usuń</button>`}<button class="go q" data-a="close">Anuluj</button>`)},
+  rdelOk:b=>{for(const m of b.dataset.i){D.rooms[mr-6].teams=D.rooms[mr-6].teams.replace(m,"");D.tpl=D.tpl.filter(x=>!(x.i===mr&&x.team===m))}mr=null;$("dlg").close()},
+  mdel:b=>{md=b.dataset.k;const x=tplOf(flt,mr).find(x=>x.k===md),o=flt==="1"?"2":"1",both=tplOf(o,mr).some(x=>x.k===md);dlg(`<h2>Usunąć z listy?</h2><p>${esc(x.t)}</p><p class="s" style="margin-top:8px">Punkt zniknie z nowych kart. Wypełnione karty się nie zmienią.</p>${both?'<button class="go r" data-a="mdelOk" data-i="12">Usuń u obu ekip</button>':""}${both?only("mdelOk","r"):`<button class="go r" data-a="mdelOk" data-i="${flt}">Usuń</button>`}<button class="go q" data-a="close">Anuluj</button>`)},
+  mdelOk:b=>{for(const m of b.dataset.i){if(base.flat().some(x=>x.k===md)){if(!D.hid[m].includes(md))D.hid[m].push(md)}else D.tpl=D.tpl.filter(x=>!(x.k===md&&x.team===m))}$("dlg").close()},
+  mres:b=>{D.hid[flt]=D.hid[flt].filter(k=>k!==b.dataset.k);draw()},
+  addn:()=>{if(!(card().note||"").trim())return $("note").focus();flush(card());draw();$("note").blur()},
+  deln:b=>{const t=notes(card()).splice(+b.dataset.i,1)[0];mark("Usunięto uwagę: "+t);draw()},
+  ad:()=>{mode="add";draft={s:"",ph:[]};addDlg();$("adt").focus()},
+  adOk:()=>{const t=draft.s.trim();if(!t&&!draft.ph.length)return $("adt").focus();card().add.push({date:day(),t:now(),s:t,ph:draft.ph});$("dlg").close();draw(1)},
+  reset:()=>{D=seed();D.hid={1:[],2:[]};D.rooms=[];syncR();old=mng=false;open=room=null;draw(1)}};
+function put(perm){perm=perm&&acct==="r";const t=$("nt").value.trim();if(!t)return $("nt").focus();const x={k:room+"-x"+Date.now(),i:room,t,own:1};card().x.push(x);if(perm)D.tpl.push({...x,team:acct==="r"?card().team:acct});mark("Dodano pozycję: "+nm(x),x.k);$("dlg").close()}
+document.addEventListener("click",e=>{if(e.target===$("dlg"))return $("dlg").close();const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const w=full;act[b.dataset.a](b);save();if(w!==full)draw()});
+document.addEventListener("submit",e=>{e.preventDefault();const n=$("usr").value.toLowerCase().replace(/\s/g,""),u=Object.hasOwn(USERS,n)&&USERS[n];
+  if(u&&$("pwd").value.trim()===u[1])return setAcc(u[0]);
+  $("perr").textContent="Nieprawidłowy login lub hasło.";$("pwd").value="";$("pwd").focus()});
+$("dlg").addEventListener("close",()=>{if(sheet&&card()&&card().it[sheet]&&(it(sheet).p||"")!==before)mark("Zmieniono opis: "+nm(find(sheet)),sheet);sheet=null;mode="";save();if(acct)draw()});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.target.id==="nm"){e.preventDefault();act.mk({dataset:{}});save()}if(e.target.id==="adr"){e.preventDefault();act.pbOk()}});
+document.addEventListener("input",e=>{if(e.target.tagName==="TEXTAREA")grow(e.target);if(e.target.id==="adt")draft.s=e.target.value;if(e.target.id==="ptxt"){it(sheet).p=e.target.value;save()}if(e.target.id==="note"){card().note=e.target.value;save()}});
+async function loadPic(f){
+  try{return await createImageBitmap(f)}catch{}
+  const u=URL.createObjectURL(f);
+  try{const m=new Image();m.src=u;await m.decode();return m}finally{setTimeout(()=>URL.revokeObjectURL(u),5000)}}
+document.addEventListener("change",async e=>{const i=e.target;if(i.type!=="file"||!i.files[0])return;const v=tgt(),same=()=>$("dlg").open&&tgt()===v;
+  try{const m=await loadPic(i.files[0]),z=Math.min(1,900/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*z;c.height=m.height*z;c.getContext("2d").drawImage(m,0,0,c.width,c.height);(v.ph??=[]).push(c.toDataURL("image/jpeg",.65));if(sheet&&same())mark("Dodano zdjęcie: "+nm(find(sheet)),sheet);save();if(same())redo();else draw()}
+  catch{if($("phl"))$("phl").textContent="Nie udało się. Spróbuj z innym zdjęciem."}});
+addEventListener("storage",e=>{if(e.key!==KEY||!e.newValue)return;D=JSON.parse(e.newValue);D.hid??={1:[],2:[]};D.rooms??=[];syncR();if(open&&!card())open=room=null;if(!$("dlg").open&&!/^(note|usr|pwd)$/.test(document.activeElement?.id))draw()});
+draw(1);
+}
+</script>
+</body>
+</html>
